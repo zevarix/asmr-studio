@@ -1,0 +1,22 @@
+version: 2
+updates:
+  # Workspace packages under apps/* and packages/* share the root package-lock.json
+  # and are covered by monitoring the root npm workspace directory.
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "thursday"
+      time: "08:00"
+      timezone: "America/Phoenix"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
